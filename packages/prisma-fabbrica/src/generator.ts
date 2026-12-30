@@ -75,6 +75,7 @@ generatorHandler({
       const output = compile(path.join(outputDirname, "index.ts"), contents, {
         ...compileOptions,
         noEmit: false,
+        noEmitOnError: false,
         skipLibCheck: true,
         incremental: false,
         outDir: undefined,
