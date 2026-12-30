@@ -40,17 +40,16 @@
     "@prisma/generator-helper": "^6.0.0",
     "@prisma/internals": "^6.0.0",
     "short-uuid": "5.2.0",
-    "talt": "2.4.4"
+    "talt": "2.4.5",
+    "typescript": "^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0"
   },
   "peerDependencies": {
-    "@prisma/client": "^5.0.0 || ^6.0.0",
-    "typescript": "^3.0.0 || ^4.0.0 || ^5.0.0"
+    "@prisma/client": "^5.0.0 || ^6.0.0"
   },
   "devDependencies": {
     "@types/jest": "30.0.0",
     "jest": "30.0.5",
-    "ts-jest": "29.4.6",
-    "typescript": "*"
+    "ts-jest": "29.4.6"
   },
   "keywords": [
     "prisma",
