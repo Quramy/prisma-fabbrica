@@ -16,9 +16,13 @@ function readTsConfig(tsconfigPath: string) {
     target: ts.ScriptTarget.ES2020,
     module: ts.ModuleKind.CommonJS,
   };
-  return existsSync(tsconfigPath)
-    ? (ts.getParsedCommandLineOfConfigFile(tsconfigPath, {}, ts.sys as any)?.options ?? opt)
-    : opt;
+  if (!existsSync(tsconfigPath)) return opt;
+  const options = ts.getParsedCommandLineOfConfigFile(tsconfigPath, {}, ts.sys as any)?.options ?? opt;
+  // Note: The default value of `module` is no longer CommonJS in TypeScript 6 or later.
+  if (options.module === undefined && (options.target ?? ts.ScriptTarget.ES5) < ts.ScriptTarget.ES2015) {
+    return { ...options, module: ts.ModuleKind.CommonJS };
+  }
+  return options;
 }
 
 function compile(fileName: string, content: string, options: ts.CompilerOptions) {
@@ -75,6 +79,7 @@ generatorHandler({
       const output = compile(path.join(outputDirname, "index.ts"), contents, {
         ...compileOptions,
         noEmit: false,
+        noEmitOnError: false,
         skipLibCheck: true,
         incremental: false,
         outDir: undefined,
